@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking Portal UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top Notice Bar -->
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo"><b>🏦 ZenPay</b></div>
+    <nav>
+        <a href="#">Personal</a>
+        <a href="#">NRI</a>
+        <a href="#">Business</a>
+        <a href="#">iShop</a>
+        <a href="#">Resources</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+        <a href="#">Complaints</a>
+    </nav>
+    <button class="login-btn" onclick="window.location.href='login.html'">
+        Login
+    </button>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="left-content">
+        <h1>Truth, Trust, Transparency</h1>
+
+        <!-- Search Bar -->
+     <div class="search-bar">
+    <input type="text" placeholder='Search for "Savings Account"'>
+    <button>🔍</button>
+</div>
+
+
+        <!-- Buttons -->
+       <div class="features">
+    <a href="accounts.html">🏛 Accounts</a>
+    <a href="cards.html">💳 Cards</a>
+    <a href="loans.html">📄 Loans</a>
+    <a href="deposits.html">📦 Deposits</a>
+    <a href="investment.html">📈 Investment</a>
+    <a href="support.html" class="support-btn">📞 Support 1800 1080</a>
+</div>
+
+
+        <!-- Offers -->
+        <div class="offer-box">
+            <h3>Credit Card for you!</h3>
+            <p>Enjoy discounts on dining, movies & more!</p>
+            <button class="apply">APPLY</button>
+            <button class="details">DETAILS</button>
+        </div>
+    </div>
+
+    <!-- Right section -->
+    <div class="right-content">
+        <div class="three-icons">
+            <div class="icon">🪙<p>Savings</p></div>
+            <div class="icon">💼<p>Demat</p></div>
+            <div class="icon">📊<p>Trading</p></div>
+        </div>
+
+        <h2>Savings, Demat and Trading made easy!</h2>
+        <p>Simplify finances, start trading today.</p>
+        <button class="know-more">Know More</button>
+    </div>
+</section>
+<!-- SLIDE DOWN SECTION -->
+<section id="slide-section" class="hidden-section">
+
+    <div class="card-container">
+
+        <!-- Left Card -->
+        <div class="card">
+            <h2>Open an Account</h2>
+
+            <div class="account-options">
+                <button>Savings →</button>
+                <button>Salary →</button>
+                <button>NRI →</button>
+                <button>Business →</button>
+                <button>Investments →</button>
+            </div>
+
+            <a class="view-all" href="#">VIEW ALL</a>
+        </div>
+
+        <!-- Right Card -->
+        <div class="card">
+            <h2>Choose Your Loan</h2>
+
+            <div class="loan-types">
+                <button class="active">Personal</button>
+                <button>Home</button>
+                <button>Vehicle</button>
+                <button>Education</button>
+            </div>
+
+            <label>Amount</label>
+            <input type="range" min="50000" max="500000" value="50000" id="loanRange">
+            <p id="loanValue">₹50,000</p>
+
+            <label>Duration</label>
+            <div class="duration">
+                <button class="active">6 Months</button>
+                <button>1 Year</button>
+                <button>2 Year</button>
+                <button>Custom</button>
+            </div>
+
+            <div class="loan-summary">
+                <h3>Interest Rate @ 11%</h3>
+                <h1 id="emiAmount">₹8,603</h1>
+                <p>Total Interest: ₹1,616</p>
+
+                <button class="details-btn">DETAILS</button>
+                <button class="apply-btn">APPLY NOW</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CREDIT CARD SECTION -->
+ 
+
+
+
+<section class="credit-card-section reveal">
+
+    <div class="icici-card">
+        <span class="badge hot">Hot Selling</span>
+        <img src="https://www.icici.bank.in/content/dam/icicibank-revamp/credit-card/desktop/sapphiro.webp
+       " class="card-img" alt="Sapphiro">
+        <h2>Sapphiro</h2>
+
+        <p class="best-for">BEST FOR</p>
+        <p class="desc">Premium Lifestyle Offers</p>
+        <p class="tags">Lounge access | Golf Rounds | BookMyShow offers</p>
+
+        <div class="btn-box">
+          <button class="apply-btn" onclick="window.location.href='cards.html'">APPLY</button>
+<button class="details-btn">DETAILS</button>
+
+         
+        </div>
+    </div>
+
+    <div class="icici-card">
+        <span class="badge exclusive">Exclusive Rewards</span>
+        <img src=" https://www.icici.bank.in/content/dam/icicibank-revamp/credit-card/desktop/rubyx.webp" class="card-img" alt="Rubyx">
+        <h2>Rubyx</h2>
+
+        <p class="best-for">BEST FOR</p>
+        <p class="desc">High-End Lifestyle Perks</p>
+        <p class="tags">Welcome vouchers | Lounge access | Golf rounds</p>
+
+        <div class="btn-box">
+              <button class="apply-btn" onclick="window.location.href='cards.html'">APPLY</button>
+<button class="details-btn">DETAILS</button>
+
+            
+        </div>
+    </div>
+
+    <div class="icici-card">
+        <span class="badge popular">Popular</span>
+        <img src="https://www.icici.bank.in/content/dam/icicibank-revamp/credit-card/desktop/coral.webp" class="card-img" alt="Coral">
+        <h2>Coral</h2>
+
+        <p class="best-for">BEST FOR</p>
+        <p class="desc">Everyday Spending</p>
+        <p class="tags">Lounge access | BookMyShow | Dining offers</p>
+
+        <div class="btn-box">
+              <button class="apply-btn" onclick="window.location.href='cards.html'">APPLY</button>
+<button class="details-btn">DETAILS</button>
+
+            
+        </div>
+    </div>
+
+</section>
+
+<section class="mobile-banking-section reveal">
+    <div class="text-box">
+        <h1>Seamless Mobile<br>Banking</h1>
+    </div>
+
+    <div class="qr-box">
+        <img src="https://www.icici.bank.in/content/dam/icicibank/upi/ipay-qrcode.svg" alt="QR Code">
+    </div>
+</section>
+
+<script>
+  
+</script>
+    <script src="s.js"></script>
+
+
+
+
+</body>
+</html>

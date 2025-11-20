@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenPay Loan Portal</title>
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b0c20, #420058);
+            color: white;
+        }
+
+        /* ===== HEADER ===== */
+        .navbar {
+            width: 100%;
+            padding: 12px 50px;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc50;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 1px solid #ffcc50;
+            padding: 8px 18px;
+            color: #ffcc50;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-weight: 600;
+        }
+
+        .login-btn:hover {
+            background: #ffcc50;
+            color: black;
+        }
+
+        /* ===== LOAN SECTION ===== */
+        .loan-section {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .loan-title {
+            font-size: 40px;
+            background: linear-gradient(to right, #ffdf72, #ff9a3c);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .loan-subtitle {
+            margin-top: 4px;
+            color: #ddd;
+        }
+
+        /* Tabs */
+        .loan-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .loan-tab {
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: 2px solid #ff8b32;
+            background: transparent;
+            color: #ff8b32;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .loan-tab.active,
+        .loan-tab:hover {
+            background: #ff8b32;
+            color: white;
+        }
+
+        /* Card */
+        .loan-card {
+            width: 450px;
+            max-width: 95%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: left;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #ffe69e;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        /* EMI RESULT */
+        .emi-display {
+            padding: 15px;
+            background: #ff8b32;
+            color: black;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Apply Button */
+        .apply-loan-btn {
+            width: 100%;
+            padding: 14px;
+            background: #ff8b32;
+            border: none;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .apply-loan-btn:hover {
+            background: #d86a15;
+        }
+
+        /* ===== POPUP OVERLAY ===== */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        /* ===== POPUP BOX ===== */
+        .popup-box {
+            width: 380px;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .popup-box h2 {
+            margin-bottom: 6px;
+        }
+
+        .popup-box p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .popup-box input {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .submit-popup {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #ff8b32;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-popup:hover {
+            background: #de6d15;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 8px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 700px) {
+            .loan-section {
+                padding: 50px 20px;
+            }
+
+            .loan-card {
+                width: 100%;
+            }
+
+            .loan-tabs {
+                flex-wrap: wrap;
+            }
+
+            .navbar {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+        /* SUCCESS POPUP */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.success-box {
+    background: #12c55b;
+    color: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    animation: fadeIn 0.3s ease;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+}
+
+.success-box h2 {
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="logo">🏦 ZenPay</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cards.html">Cards</a>
+            <a href="loans.html">Loans</a>
+            <a href="#">Invest</a>
+            <a href="#">Support</a>
+        </nav>
+
+        <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+    </header>
+
+    <!-- LOAN SECTION -->
+    <section class="loan-section">
+
+        <h1 class="loan-title">Quick & Easy Loans</h1>
+        <p class="loan-subtitle">Choose your loan type, adjust amount & get instant EMI details</p>
+
+        <!-- Tabs -->
+        <div class="loan-tabs">
+            <button class="loan-tab active" data-loan="Personal">Personal</button>
+            <button class="loan-tab" data-loan="Home"><a href="index.html" ></a>Home</button>
+            <button class="loan-tab" data-loan="Vehicle">Vehicle</button>
+            <button class="loan-tab" data-loan="Education">Education</button>
+        </div>
+
+        <!-- Card -->
+        <div class="loan-card glass">
+
+            <div class="input-group">
+                <label>Loan Amount</label>
+                <input type="range" min="50000" max="2000000" value="50000" id="loanAmount">
+                <h3>₹ <span id="amountDisplay">50,000</span></h3>
+            </div>
+
+            <div class="input-group">
+                <label>Duration</label>
+                <select id="loanDuration">
+                    <option value="6">6 Months</option>
+                    <option value="12" selected>1 Year</option>
+                    <option value="24">2 Years</option>
+                    <option value="36">3 Years</option>
+                </select>
+            </div>
+
+            <div class="emi-display">
+                <p id="loanTypeText">Personal Loan @ 11%</p>
+                <h2 id="emiDisplay">₹ 4,750 / month</h2>
+            </div>
+
+            <button class="apply-loan-btn" onclick="openPopup()">Apply Now</button>
+
+        </div>
+
+    </section>
+
+    <!-- APPLY POPUP -->
+    <div id="loanPopup" class="popup-overlay">
+        <div class="popup-box glass">
+            <span class="close-popup" onclick="closePopup()">×</span>
+
+            <h2>Loan Application</h2>
+            <p>Enter your details to proceed</p>
+
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+            <input type="tel" placeholder="Phone Number">
+
+            <button class="submit-popup">Submit Application</button>
+        </div>
+    </div>
+    <!-- SUCCESS MESSAGE -->
+<div id="successPopup" class="success-overlay">
+    <div class="success-box">
+        <h2>✔ Application Submitted</h2>
+        <p>Thank you! Our team will contact you shortly.</p>
+    </div>
+</div>
+
+
+    <script>
+        // ===== LOAN SCRIPT =====
+        const loanAmount = document.getElementById("loanAmount");
+        const amountDisplay = document.getElementById("amountDisplay");
+        const loanDuration = document.getElementById("loanDuration");
+        const emiDisplay = document.getElementById("emiDisplay");
+        const loanTypeText = document.getElementById("loanTypeText");
+        const loanTabs = document.querySelectorAll(".loan-tab");
+
+        let interestRate = 11; // default personal loan
+
+        function calculateLoan() {
+            let amount = +loanAmount.value;
+            let months = +loanDuration.value;
+            let interest = amount * (interestRate / 100);
+            let total = amount + interest;
+            let emi = Math.round(total / months);
+
+            amountDisplay.textContent = amount.toLocaleString();
+            emiDisplay.textContent = "₹ " + emi.toLocaleString() + " / month";
+        }
+
+        loanAmount.addEventListener("input", calculateLoan);
+        loanDuration.addEventListener("change", calculateLoan);
+
+        loanTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                loanTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+
+                let type = tab.dataset.loan;
+                if (type === "Personal") interestRate = 11;
+                if (type === "Home") interestRate = 8;
+                if (type === "Vehicle") interestRate = 9;
+                if (type === "Education") interestRate = 7;
+
+                loanTypeText.textContent = `${type} Loan @ ${interestRate}%`;
+
+                calculateLoan();
+            });
+        });
+
+        calculateLoan(); // initial calculation
+
+        // ===== POPUP SCRIPT =====
+        function openPopup() {
+            document.getElementById("loanPopup").style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById("loanPopup").style.display = "none";
+        }
+
+        // Close popup when clicking outside box
+        window.addEventListener("click", (e) => {
+            const popup = document.getElementById("loanPopup");
+            if (e.target === popup) {
+                closePopup();
+            }
+        });
+        document.querySelector(".submit-popup").addEventListener("click", () => {
+    closePopup();  // hide form popup
+
+    const success = document.getElementById("successPopup");
+    success.style.display = "flex";
+
+    // Auto hide success message after 2.5 sec
+    setTimeout(() => {
+        success.style.display = "none";
+    }, 2500);
+});
+
+    </script>
+</body>
+
+</html>

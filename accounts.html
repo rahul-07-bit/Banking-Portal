@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZenPay | Accounts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ======================
+ GLOBAL STYLING
+====================== */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #7c0999, #0f0816);
+    color: white;
+}
+
+/* ======================
+ NAVBAR HEADER
+====================== */
+.navbar {
+    width: 100%;
+    padding: 14px 45px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: #ffd55d;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid #ffcc50;
+    padding: 8px 18px;
+    border-radius: 6px;
+    color: #ffcc50;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #ffcc50;
+    color: black;
+}
+
+/* ======================
+ PAGE TITLE
+====================== */
+.section-title {
+    text-align: center;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffd5ff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ======================
+ ACCOUNT CARDS GRID
+====================== */
+.account-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 35px;
+    padding: 48px;
+}
+
+/* ======================
+ SINGLE ACCOUNT CARD
+====================== */
+.account-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.account-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+}
+
+.account-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.account-card p {
+    color: #e0d1ff;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+/* ======================
+ BUTTON
+====================== */
+.account-card button {
+    width: 100%;
+    background: linear-gradient(45deg, #ffb300, #ff7b00);
+    padding: 13px 18px;
+    border-radius: 10px;
+    border: none;
+    color: black;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.account-card button:hover {
+    background: linear-gradient(45deg, #ffcf5b, #ffa32a);
+    transform: scale(1.05);
+}
+
+/* ======================
+ POPUP OVERLAY
+====================== */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    backdrop-filter: blur(6px);
+}
+
+/* ======================
+ POPUP BOX
+====================== */
+.popup-box {
+    width: 380px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: fadeIn .35s ease;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.popup-box h2 {
+    color: #ffe8ff;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.popup-box p {
+    color: #f2dbff;
+    font-size: 14px;
+}
+
+/* ======================
+ POPUP INPUTS
+====================== */
+.popup-box input {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.18);
+    color: white;
+    outline: none;
+}
+
+.popup-box input::placeholder {
+    color: #ddd;
+}
+
+/* ======================
+ SUBMIT BUTTON
+====================== */
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #ffb300, #ff7700);
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+    letter-spacing: 0.7px;
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #ffda6f, #ffa231);
+    transform: scale(1.06);
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+/* ======================
+ SUCCESS MESSAGE
+====================== */
+.success-box {
+    background: #13c655;
+    padding: 26px;
+    border-radius: 14px;
+    color: white;
+    animation: fadeIn .25s ease-out;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* ======================
+ ANIMATION
+====================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all .6s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ⭐ NEW HEADER NAVBAR ⭐ -->
+<header class="navbar">
+    <div class="logo">🏦 ZenPay</div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cards.html">Cards</a>
+        <a href="loans.html">Loans</a>
+        <a href="accounts.html">Accounts</a>
+        <a href="support.html">Support</a>
+    </nav>
+
+    <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+</header>
+
+<!-- Page Title -->
+<h2 class="section-title">Choose Your Account Type</h2>
+
+<!-- Account Section -->
+<div class="account-container">
+
+    <div class="account-card reveal">
+        <h3>🏦 Savings Account</h3>
+        <p>Open a savings account with zero balance and high interest rate.</p>
+        <button onclick="openPopup('Savings Account')">Open Now</button>
+    </div>
+
+    <div class="account-card reveal">
+        <h3>💼 Salary Account</h3>
+        <p>Exclusive benefits for salaried individuals with rewards.</p>
+        <button onclick="openPopup('Salary Account')">Open Now</button>
+    </div>
+
+    <div class="account-card reveal">
+        <h3>🌍 NRI Account</h3>
+        <p>Ideal account for NRIs with global banking access.</p>
+        <button onclick="openPopup('NRI Account')">Open Now</button>
+    </div>
+
+    <div class="account-card reveal">
+        <h3>🏢 Business Account</h3>
+        <p>Boost your business with smart, fast & secure banking.</p>
+        <button onclick="openPopup('Business Account')">Open Now</button>
+    </div>
+
+    <div class="account-card reveal">
+        <h3>📈 Investment Account</h3>
+        <p>Start investing in mutual funds, stocks & SIPs easily.</p>
+        <button onclick="openPopup('Investment Account')">Start Now</button>
+    </div>
+
+</div>
+
+<!-- POPUP FORM -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="close-btn" onclick="closePopup()">×</span>
+
+        <h2 id="popupTitle">Account Opening</h2>
+        <p>Fill your details to proceed:</p>
+
+        <input type="text" id="username" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="tel" id="phone" placeholder="Phone Number">
+
+        <button class="submit-btn" onclick="submitForm()">Submit</button>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+function openPopup(accountType) {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popupTitle").textContent = accountType + " Application";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function submitForm() {
+    document.querySelector(".popup-box").innerHTML =
+    `<div class="success-box">
+        <h2>✔ Submitted Successfully!</h2>
+        <p>Our team will contact you soon.</p>
+    </div>`;
+
+    setTimeout(() => {
+        closePopup();
+    }, 2000);
+}
+
+// Scroll Reveal
+function revealOnScroll() {
+    const reveals = document.querySelectorAll(".reveal");
+    reveals.forEach((el) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+</script>
+
+</body>
+</html>
